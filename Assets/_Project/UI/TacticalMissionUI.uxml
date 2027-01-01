@@ -1,0 +1,160 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="TacticalMissionUI.uss" />
+    <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
+        <ui:VisualElement name="hud" class="screen" picking-mode="Ignore">
+            <ui:VisualElement class="hud-panel compass" picking-mode="Ignore">
+                <ui:Label name="compass-bearing" text="000°  N" class="compass-bearing" />
+                <ui:Label name="compass-tape" text="NW  ·  N  ·  NE" class="compass-tape" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-panel objective" picking-mode="Ignore">
+                <ui:Label text="Current objective" class="section-label" />
+                <ui:Label name="objective-text" class="objective-text" />
+                <ui:Label name="hostiles-text" text="HOSTILES REMAINING  --" class="hud-meta" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-panel vitals" picking-mode="Ignore">
+                <ui:VisualElement class="stance-row" picking-mode="Ignore">
+                    <ui:VisualElement class="stance-bars" picking-mode="Ignore">
+                        <ui:VisualElement name="stance-stand" class="stance-bar stand" />
+                        <ui:VisualElement name="stance-crouch" class="stance-bar crouch" />
+                        <ui:VisualElement name="stance-prone" class="stance-bar prone" />
+                    </ui:VisualElement>
+                    <ui:VisualElement picking-mode="Ignore">
+                        <ui:Label name="stance-text" text="STANDING" class="eyebrow amber" />
+                        <ui:Label text="[X] CROUCH  /  [Z] PRONE" class="hud-hint" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="hud-divider" picking-mode="Ignore" />
+                <ui:Label text="Health" class="section-label" />
+                <ui:Label name="health-text" class="hud-value" />
+                <ui:VisualElement class="health-track"><ui:VisualElement name="health-fill" class="health-fill" /></ui:VisualElement>
+                <ui:Label name="keycard-text" class="hud-small" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-panel weapon" picking-mode="Ignore">
+                <ui:Label text="Glock 17 · 9×19 mm" class="section-label" />
+                <ui:Label name="ammo-text" class="hud-value" />
+                <ui:Label name="mode-text" class="hud-small" />
+                <ui:Label name="ammo-alert" text="LOW AMMO  /  [R] RELOAD" class="eyebrow danger" />
+                <ui:Label text="[Q] MODE  /  [H] QUICK HEAL" class="hud-hint" />
+            </ui:VisualElement>
+            <ui:VisualElement class="reticle" picking-mode="Ignore">
+                <ui:VisualElement name="reticle-left" class="reticle-bar horizontal" />
+                <ui:VisualElement name="reticle-right" class="reticle-bar horizontal" />
+                <ui:VisualElement name="reticle-top" class="reticle-bar vertical" />
+                <ui:VisualElement name="reticle-bottom" class="reticle-bar vertical" />
+                <ui:VisualElement class="reticle-dot" />
+                <ui:VisualElement name="hitmarker" class="hitmarker">
+                    <ui:VisualElement class="hit-line hit-nw" /><ui:VisualElement class="hit-line hit-ne" />
+                    <ui:VisualElement class="hit-line hit-sw" /><ui:VisualElement class="hit-line hit-se" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="interaction" class="interaction" />
+            <ui:Label name="status" class="status" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="main-menu" class="overlay menu-overlay">
+            <ui:VisualElement class="menu-panel">
+                <ui:Label text="Mission 01" class="subtitle" />
+                <ui:Label text="Tactical Compound" class="display-title" />
+                <ui:VisualElement class="rule" />
+                <ui:Label text="Recover the security keycard and extract through the north vault." class="briefing" />
+                <ui:Button name="start" text="START MISSION" class="action primary" />
+                <ui:Button name="main-load" text="LOAD SAVED MISSION" class="action" />
+                <ui:Button name="main-settings" text="SETTINGS" class="action" />
+                <ui:Button name="quit" text="QUIT" class="action" />
+                <ui:Label name="main-status" class="footer amber" />
+                <ui:Label text="[X] CROUCH   /   [Z] PRONE   /   [E] INTERACT   /   [H] HEAL   /   [TAB] LOADOUT" class="footer" />
+            </ui:VisualElement>
+            <ui:VisualElement class="briefing-card" picking-mode="Ignore">
+                <ui:Label text="Route" class="section-label" />
+                <ui:Label text="01   Insertion" class="briefing-route" />
+                <ui:Label text="02   Courtyard" class="briefing-route" />
+                <ui:Label text="03   Security wing" class="briefing-route" />
+                <ui:Label text="04   Extraction" class="briefing-route" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="pause-menu" class="overlay">
+            <ui:VisualElement class="modal">
+                <ui:Label text="Paused" class="modal-title" />
+                <ui:VisualElement class="rule" />
+                <ui:Button name="resume" text="RESUME" class="action primary" />
+                <ui:Button name="save" text="SAVE GAME" class="action" />
+                <ui:Button name="pause-load" text="LOAD GAME" class="action" />
+                <ui:Button name="pause-settings" text="SETTINGS" class="action" />
+                <ui:Button name="restart" text="RESTART MISSION" class="action" />
+                <ui:Button name="pause-main" text="MAIN MENU" class="action" />
+                <ui:Label name="pause-status" class="footer" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="inventory" class="overlay">
+            <ui:VisualElement class="inventory-panel">
+                <ui:VisualElement class="inventory-heading">
+                    <ui:Label text="Field inventory" class="modal-title" />
+                    <ui:Button name="inventory-close" text="CLOSE  [TAB]" class="action close-action" />
+                </ui:VisualElement>
+                <ui:VisualElement class="rule" />
+                <ui:VisualElement class="inventory-columns">
+                    <ui:VisualElement class="inv-left">
+                        <ui:Label text="ASSIGNED SIDEARM" class="section-label" />
+                        <ui:VisualElement class="gear-card">
+                            <ui:Label text="GLOCK 17  9x19 MM" class="item-name" />
+                            <ui:Label name="inv-weapon-stats" text="MAG 12 / 12   |   RES 36" class="item-detail" />
+                        </ui:VisualElement>
+                        <ui:Label text="OPERATOR STATUS" class="section-label" />
+                        <ui:VisualElement class="gear-card">
+                            <ui:Label name="inv-vitals-stats" text="HP 100 / 100   |   STANDING" class="item-detail" />
+                            <ui:Label name="inv-keycard-stats" text="ACCESS CARD: NOT FOUND" class="item-detail cyan" />
+                        </ui:VisualElement>
+                        <ui:Label name="inv-weight-label" text="CARRY WEIGHT   0.0 / 15.0 KG" class="section-label" />
+                        <ui:VisualElement class="weight-track"><ui:VisualElement name="inv-weight-fill" class="weight-fill" /></ui:VisualElement>
+                        <ui:Label text="[X] Crouch   |   [Z] Prone   |   [CTRL + W/S] Raise / Lower stance" class="inventory-help" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="inv-right">
+                        <ui:Label name="inventory-count" class="section-label" />
+                        <ui:Label text="Use medical kits to heal or 9mm boxes to refill reserve ammo." class="inventory-help" />
+                        <ui:Label name="inventory-status" class="inventory-help amber" />
+                        <ui:ScrollView name="inventory-list" class="inventory-list" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="death" class="overlay death-overlay">
+            <ui:VisualElement class="modal outcome">
+                <ui:Label text="ELIMINATED" class="display-title" />
+                <ui:Label text="MISSION FAILED" class="outcome-subtitle danger" />
+                <ui:VisualElement name="death-actions">
+                    <ui:VisualElement class="rule" />
+                    <ui:Button name="respawn" text="RESPAWN" class="action primary" />
+                    <ui:Button name="death-main" text="MAIN MENU" class="action" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="victory" class="overlay result-overlay">
+            <ui:VisualElement class="modal outcome">
+                <ui:Label text="MISSION" class="display-title" />
+                <ui:Label text="ACCOMPLISHED" class="outcome-subtitle cyan" />
+                <ui:VisualElement class="rule" />
+                <ui:Label name="victory-time" class="stat" />
+                <ui:Label name="victory-eliminations" class="stat" />
+                <ui:Label name="victory-headshots" class="stat" />
+                <ui:Button name="replay" text="PLAY AGAIN" class="action primary" />
+                <ui:Button name="victory-main" text="MAIN MENU" class="action" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="settings" class="overlay settings-overlay">
+            <ui:VisualElement class="modal">
+                <ui:Label text="Settings" class="modal-title" />
+                <ui:VisualElement class="rule" />
+                <ui:Label name="sensitivity-label" class="section-label" />
+                <ui:Slider name="sensitivity" low-value="0.1" high-value="3" class="setting-slider" />
+                <ui:Label name="volume-label" class="section-label" />
+                <ui:Slider name="volume" low-value="0" high-value="1" class="setting-slider" />
+                <ui:Button name="settings-close" text="BACK" class="action primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
